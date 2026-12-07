@@ -28,17 +28,26 @@ class csvprocess:
         # except:
         #     return False
     
-    def readfromcsv(self,user, password):
-        data = pd.Series(','.join([user,password]))
+    def readfromcsv(user, password):
         filepath = Path.cwd()/"rts_login.csv"
-        print(filepath)
-        df = pd.read_csv(filepath, header=None)
-        # verify_login = lambda data[0]:True if (data[0] in df[0].values) else False
-        # return verify_login
-        if data[0] in df.iloc[:,0].values: 
-            return True
-        else:
-            return False
+        data = pd.read_csv(filepath)
+        user_exist = data['UserName'] == user
+        password_exist = data['Password'] == password
+        is_auth = (user_exist & password_exist).any()
+        return is_auth
+
+
+
+        # data = pd.Series(','.join([user,password]))
+        # filepath = Path.cwd()/"rts_login.csv"
+        # print(filepath)
+        # df = pd.read_csv(filepath, header=None)
+        # # verify_login = lambda data[0]:True if (data[0] in df[0].values) else False
+        # # return verify_login
+        # if data[0] in df.iloc[:,0].values: 
+        #     return True
+        # else:
+        #     return False
 
     def availability():
         filepath = Path.cwd()/"rts.csv"
@@ -54,8 +63,8 @@ class csvprocess:
         if file is not None:
             for i,r in file.iterrows():
                 if int(train.strip() )== r['TrainNumber'] and int(numtickets) <= r['AvailableSeats']:
-                    return True
-        return False       
+                    return (True, r['From'], r['To'])
+        return (False, None, None)       
 
         
     def updateavailibility(train,numtickets):
@@ -72,7 +81,7 @@ class csvprocess:
 
 obj = csvprocess
 # obj.writetocsv('ate','j@123')
-# print(obj.readfromcsv('John', 'j546'))
+# print(obj.readfromcsv('kate', 'k@123'))
 # print(obj.availability())
 # print(obj.checkavailibility('14098','5'))
 # obj.updateavailibility('10273','2')

@@ -14,8 +14,8 @@ class rtsprocess:
             choice = input("Enter your choice: ")
             if choice == "1":
                 while True:
-                    username = input("Enter user name: ").lower()
-                    password = input("Enter password: ").lower()
+                    username = input("Enter user name: ").strip().lower()
+                    password = input("Enter password: ").strip().lower()
                     if username == '' or password == '':
                         print('Please enter a value for user name/password...')
                     else:
@@ -27,8 +27,8 @@ class rtsprocess:
                             break
             elif choice == "2":
                 while True:
-                    username = input("Enter user name: ")
-                    password = input("Enter password")
+                    username = input("Enter user name: ").strip().lower()
+                    password = input("Enter password: ").strip().lower()
                     verify_login = csvprocess.readfromcsv(username,password)
                     if verify_login == True:
                         print('Login successful!')
@@ -56,13 +56,13 @@ class rtsprocess:
                     tickets = input("Enter number of tickets: ")
                     if train and tickets:
                         num_tickets = int(tickets)
-                        data = csvprocess.checkavailibility(train,num_tickets)
+                        is_available, start_loc, end_loc = csvprocess.checkavailibility(train,num_tickets)
                     else:
                         print("Please enter proper value for Name/Age/TravellDate")
                         continue
                     passenger = {}
                     passengers = []
-                    if data == True:
+                    if is_available == True:
                         for i in range(num_tickets):
                             name = input("Enter passinger Name: ").strip()
                             age = input("Enter passinger Age: ").strip()
@@ -79,7 +79,7 @@ class rtsprocess:
                         print(f'{'='*10}Tickets Booked Successfually!{'='*20}'
                               f'Date of Journy: {passengers[i]["date"]}\n'
                               f'Tain NUmber: {train}\n'
-                              f"From Station:  '-' To Station \n")
+                              f"From Station:  {start_loc} '-' To Station: {end_loc} \n")
                         berth =['U','L','M','SL','SU']
                         random_seat = random.randint(1,50)
                         random_berth= random.choice(berth)
